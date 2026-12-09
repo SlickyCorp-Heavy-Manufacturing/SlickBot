@@ -31,7 +31,7 @@
     "bgutils-js": "^4.0.3",
     "cheerio": "1.2.0",
     "cookie": "^2.0.2",
-    "croner": "^11.0.1",
+    "croner": "^11.1.0",
     "cross-fetch": "^4.1.0",
     "discord-ytdl-core": "5.0.4",
     "discord.js": "^14.28.1",
