@@ -6,7 +6,11 @@ WORKDIR /app
 COPY package*.json .
 
 ARG TARGETARCH
-RUN if [ "$TARGETARCH" = "arm64" ]; then \
+RUN apt-get update && \
+  apt-get install --yes --no-install-recommends python3 make g++ pkg-config && \
+  apt-get clean autoclean && \
+  apt-get autoremove --yes && \
+  if [ "$TARGETARCH" = "arm64" ]; then \
     CFLAGS="-DOPUS_ARM_MAY_HAVE_NEON_INTR" npm install; \
   else \
     npm install; \
@@ -27,11 +31,13 @@ WORKDIR /app
 COPY package*.json .
 
 ARG TARGETARCH
-RUN npm ci --build-from-source --ignore-scripts --omit=dev && \
+RUN apt-get update && \
+  apt-get install --yes --no-install-recommends python3 make g++ pkg-config ca-certificates && \
+  npm ci --ignore-scripts --omit=dev && \
   if [ "$TARGETARCH" = "arm64" ]; then \
-    CFLAGS="-DOPUS_ARM_MAY_HAVE_NEON_INTR" npm rebuild --build-from-source @discordjs/opus; \
+    CFLAGS="-DOPUS_ARM_MAY_HAVE_NEON_INTR" npm_config_build_from_source=true npm rebuild @discordjs/opus; \
   else \
-    npm rebuild --build-from-source @discordjs/opus; \
+    npm_config_build_from_source=true npm rebuild @discordjs/opus; \
   fi
 
 RUN rm -rf /var/lib/{apt,dpkg,cache,log}/ && \
