@@ -1,5 +1,5 @@
 # Build stage
-FROM docker.io/node:26.15.0-trixie AS build
+FROM docker.io/node:26.15.1-trixie AS build
 
 WORKDIR /app
 
@@ -21,7 +21,7 @@ COPY . .
 RUN npm run build
 
 # Production stage
-FROM docker.io/node:26.15.0-trixie AS production
+FROM docker.io/node:26.15.1-trixie AS production
 
 LABEL org.opencontainers.image.source=https://github.com/SlickyCorp-Heavy-Manufacturing/SlickBot
 LABEL org.opencontainers.image.description="Discord bot that does important features"
