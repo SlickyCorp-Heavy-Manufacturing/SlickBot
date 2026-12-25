@@ -5,16 +5,11 @@ WORKDIR /app
 
 COPY package*.json .
 
-ARG TARGETARCH
 RUN apt-get update && \
   apt-get install --yes --no-install-recommends python3 make g++ pkg-config && \
   apt-get clean autoclean && \
   apt-get autoremove --yes && \
-  if [ "$TARGETARCH" = "arm64" ]; then \
-    CFLAGS="-DOPUS_ARM_MAY_HAVE_NEON_INTR" npm install; \
-  else \
-    npm install; \
-  fi
+  npm install
 
 COPY . .
 
@@ -30,15 +25,10 @@ WORKDIR /app
 
 COPY package*.json .
 
-ARG TARGETARCH
 RUN apt-get update && \
   apt-get install --yes --no-install-recommends python3 make g++ pkg-config ca-certificates && \
   npm ci --ignore-scripts --omit=dev && \
-  if [ "$TARGETARCH" = "arm64" ]; then \
-    CFLAGS="-DOPUS_ARM_MAY_HAVE_NEON_INTR" npm_config_build_from_source=true npm rebuild @discordjs/opus; \
-  else \
-    npm_config_build_from_source=true npm rebuild @discordjs/opus; \
-  fi
+  npm_config_build_from_source=true npm rebuild @discordjs/opus
 
 RUN rm -rf /var/lib/{apt,dpkg,cache,log}/ && \
   npx --yes playwright install --with-deps chromium && \
